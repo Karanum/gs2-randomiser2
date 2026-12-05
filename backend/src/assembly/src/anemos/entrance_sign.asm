@@ -15,7 +15,7 @@ pop {r5, pc}
 .align 4
 
 ptr_anemosDjinnCount:
-    .pointer #0x09007902
+    .pointer #0x08FA0204
 
 data_textIndex:
     .word #0x1578

@@ -26,7 +26,7 @@ export function applyRandomAnemosRequirement(rom : RomData, prng : PRNG)
 
     // Randomise Djinn count
     const djinnCount = Math.floor(prng.randomBetween(16, 29));
-    rom.writeByte(0x01007902, djinnCount);
+    rom.writeByte(0xFA0204, djinnCount);
 
     // Disable the original floor tile events for checking Djinn counts
     mapCode.data.writeByte(0x3DF7, 0x12);

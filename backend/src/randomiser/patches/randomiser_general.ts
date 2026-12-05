@@ -101,10 +101,8 @@ function insertRandomiserLogic(rom : RomData)
 
     //TODO: Things to move out of the old 0x09000000 region:
 	// - mimic disguises
-	// - anemos requirement
 	// - AP functions <-- multiple files!
 	// - character shuffle <-- multiple files!
-	// - taopo autorun flag
 }
 
 

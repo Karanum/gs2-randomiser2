@@ -27,4 +27,4 @@ pop {pc}
 .align 4
 
 ptrAutorunFlag:
-.pointer #0x09007900
+.pointer #0x08FA0202

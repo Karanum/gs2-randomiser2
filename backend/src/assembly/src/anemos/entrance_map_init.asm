@@ -39,4 +39,4 @@ notEnoughDjinn:
 .align 4
 
 ptr_anemosDjinnCount:
-    .pointer #0x09007902
+    .pointer #0x08FA0204
