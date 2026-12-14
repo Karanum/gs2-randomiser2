@@ -2,6 +2,7 @@ import { DjinniDefinition } from "$lib/definitions";
 import type { PRNG } from "$lib/prng";
 import type { RomData } from "../../rom";
 import { DataManager } from "../base";
+import { DjinniName } from "./enums";
 import { Djinni } from "./model";
 
 /**
@@ -42,6 +43,17 @@ export class DjinniManager extends DataManager<Djinni>
     {
         if (element == undefined) return super.get(id);
         return this.data[element * 20 + id];
+    }
+
+    /**
+     * Returns a mapped djinni from this data manager based on its ordinal ID in the mapping.
+     * @param id The mapping id of the djinni to fetch
+     * @returns A `Djinni` object, or `undefined` if no djinni with this id exists
+     */
+    getMapped (id : DjinniName) : Djinni|undefined
+    {
+        const mappedId = this.mapping[id];
+        return mappedId ? super.get(id) : undefined;
     }
 
     /**

@@ -95,8 +95,6 @@ function insertRandomiserLogic(rom : RomData)
     rom.writeLongJump(0xD3B88, getAssemblyExport('legacy_randomiser_logic', 'injection_displayScoopItem'));
 
     //TODO: Partially rewrite the edits starting at 0x090004A0 (0x090006BC specifically) (alternatively, put this into map code)
-    //TODO: Rewrite the edits starting at 0x09001828
-            // Map code injections for Djinn display, this should go into map code directly instead
     //TODO: Rewrite the edits starting at 0x09006D00
 
     //TODO: Things to move out of the old 0x09000000 region:

@@ -10,6 +10,8 @@ import type { TextManager } from "../text/manager";
 export class Djinni extends DataModel
 {
     readonly element : Element;
+    readonly idInSet : number;
+    readonly flag : number;
 
     public name : string;
     public stats : number[];
@@ -19,6 +21,8 @@ export class Djinni extends DataModel
     {
         super(id, DjinniDefinition.ADDRESS + DjinniDefinition.BLOCK_SIZE * id);
         this.element = Math.floor(id / 20);
+        this.idInSet = id % 20;
+        this.flag = this.id + 0x30;
 
         this.name = name;
         this.stats = stats;

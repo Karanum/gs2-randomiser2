@@ -1,4 +1,3 @@
-import type { DjinniManager } from "../data/djinn/manager";
 import { MapCodeEntry } from "../data/map_code/enums";
 import type { MapCodeManager } from "../data/map_code/manager";
 import type { RomData } from "../rom";
@@ -50,18 +49,6 @@ export function applyFixedReviveCost(rom : RomData)
 export function applyHalveEncounterRate(rom : RomData)
 {
     rom.writeByte(0xCA0B8, 0x78); // lsl r0, r7, #0x15 (from #0x14)
-}
-
-/**
- * Fixes the display of Char's sprite in the Madra house upstairs.
- * @param mapCode The `MapCodeManager` instance to apply this patch to
- * @param djinn The `DjinniManager` for the currently generating seed
- */
-export function applyCharFix(mapCode : MapCodeManager, djinn : DjinniManager)
-{
-    const mapCodeMadraInt = mapCode.get(MapCodeEntry.MADRA_BUILDINGS)!;
-    mapCodeMadraInt.hasChanged = true;
-    mapCodeMadraInt.data.writeByte(0x23D8, 0xF3 + djinn.get(46)!.element);
 }
 
 /**
