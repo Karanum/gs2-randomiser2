@@ -2,6 +2,12 @@ const { writeArray, write32b } = require('../../../util/binary.js');
 const textutil = require('../../game_logic/textutil.js');
 const { fillerItemIcon, usefulItemIcon, progressionItemIcon } = require('../../icons/archipelago_icons.js');
 
+const featureFlagsAddr = 0xFA0280;  // reserved for AP-specific feature flags and data up to 0xFA028F
+const featureFlags = {
+    basicDjinnDelivery: 1 << 0,  // supports delivery of 46 djinns that aren't brought by characters
+    // fullDjinnDelivery: 1 << 1,  // let AP handle *all* djinns, including the ones brought by characters
+};
+
 function apply(rom, text, iconManager) {
     // Insert multiworld pseudo-item icons
     iconManager.insertIconWithMapping(usefulItemIcon, 0xA00);
@@ -39,6 +45,8 @@ function apply(rom, text, iconManager) {
     //write32b(rom, 0x2F26C, 0x09006318);
     write32b(rom, 0x2F280, 0x09006330);
     //write32b(rom, 0x2F284, 0x09006348);
+
+    write32b(rom, featureFlagsAddr, featureFlags.basicDjinnDelivery);
 }
 
 module.exports = {apply};
