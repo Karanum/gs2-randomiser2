@@ -2,10 +2,10 @@ import type { PRNG } from "$lib/prng";
 import { ItemID, PseudoItem } from "../data/items/enums";
 import { BOX, END, LINE, Var } from "../data/text/control_characters";
 import type { RomData } from "../rom";
-import { getAssemblyExport, getAssemblyScript } from "../script_util";
+import { getAssemblyExport } from "../script_util";
 
-const patchMimicDisguises = getAssemblyScript('mimic_disguise');
-const exportMimicDisguises = getAssemblyExport('mimic_disguise', 'data_disguiseList') - 0x08000000;
+const exportInjection = getAssemblyExport('legacy_randomiser_logic', 'injection_renderMimicDisguise');
+const exportMimicDisguises = getAssemblyExport('legacy_randomiser_logic', 'data_mimicDisguiseList') - 0x08000000;
 
 /** List of all valid Mimic disguises, minus characters. */
 const disguiseList : number[] = [
@@ -56,8 +56,7 @@ export function applyMimicDisguisePatch(rom : RomData, prng : PRNG, isCharacterS
     rom.writeHalfword(0xCECBA, 0x20EA);         // mov r0, #0xEA
     rom.writeHalfword(0xCEDF2, 0x4648);         // mov r0, r9
     rom.writeHalfword(0xCEDF4, 0x9900);         // ldr r1, [sp, #0x0]
-    rom.writeLongJump(0xCEDF6, 0x09000081);
-    rom.writeBlock(0x1000080, patchMimicDisguises);
+    rom.writeLongJump(0xCEDF6, exportInjection + 1);
 
     for (let i = 0; i < 9; ++i) {
         rom.writeHalfword(exportMimicDisguises + 2 * i, disguises[i]);

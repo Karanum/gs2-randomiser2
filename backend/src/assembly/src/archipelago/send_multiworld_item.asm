@@ -1,4 +1,4 @@
-.offset #0x090061F0
+.offset #0x08FAA000
 
 push {lr}
 mov r0, #0x4

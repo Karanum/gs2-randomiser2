@@ -1,3 +1,4 @@
+.export data_mimicDisguiseList
 .export data_iconMapping_dynamic
 
 .align 4
@@ -120,6 +121,11 @@ data_characterShuffle_djinniList6:
     .hword #0x0502
     .hword #0x0503
     .hword #0xFFFF
+
+
+@ List of mimicId -> itemId mappings for mimic disguises
+data_mimicDisguiseList:
+    .reserve #0x16
 
 
 @ List of itemId -> abilityIconId mappings for randomiser pseudo-items

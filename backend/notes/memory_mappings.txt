@@ -1,11 +1,19 @@
+========== ROM ==========
 0xFA0000 - Djinni mappings
 0xFA00A0 - Event item location mappings
 0xFA00E0 - Starting inventory mappings (0x100 for Piers, 0x10C for Reunion)
 0xFA0130 - Starting Psynergy mappings
 0xFA0150 - Unknown (leftover artifact from old entrance randomiser?)
 0xFA0180 - Character location mappings
-0xFA0200 - External randomiser data [TENTATIVE]
+0xFA0200 - External randomiser data
     - 0x00 = Randomiser version (0x8000 indicates AP generation)
     - 0x02 = Taopo swamp autorun
     - 0x04 = Anemos Djinn requirement
+0xFA0280 - External Archipelago data
 0xFA2000 - Custom randomiser code, moved from the legacy 0x09000000 region
+0xFAA000 - Archipelago logic
+
+========== EWRAM (0x02) ==========
+0xA72 - Archipelago: number of items received and processed
+0xA96 - Archipelago: ID of currently processing item (connector writes, game consumes)
+0x2980 - Djinni overflow queue (character shuffle only)

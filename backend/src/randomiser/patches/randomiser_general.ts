@@ -4,11 +4,10 @@ import type { RomData } from "../rom";
 import { applyEndgamePersistencePatch } from "./shortcuts";
 import { applyWorldMapRetreat } from "./retreat_teleport";
 import { getAssemblyExport, getAssemblyScript } from "../script_util";
+import { MapCode } from "../data/map_code/model";
 
 const patchRandomiserLogic = getAssemblyScript('legacy_randomiser_logic');
 const patchTaopoSwampAutorunFix = getAssemblyScript('taopo_swamp_autorun_fix');
-const patchCountDjinnFunction = getAssemblyScript('count_djinn');
-const patchHighestDjinnCountFunction = getAssemblyScript('get_highest_party_djinn_count');
 
 
 const addrDjinnMapping = 0xFA0000;
@@ -26,9 +25,6 @@ const startingInventoryMapping = [[4, 0xE8C], [4, 0xE95], [4, 0xE96], [4, 0x41],
 
 export function applyGeneralRomPatches(rom : RomData)
 {
-    // Increase the vanilla ROM size
-    rom.expand(0x7910);
-
     // Skip Djinni allocation to Isaac's party when starting a new game
     rom.writeHalfword(0xAE868, 0x4770);     // bx lr
 
@@ -39,7 +35,7 @@ export function applyGeneralRomPatches(rom : RomData)
     rom.writeHalfword(0xB1264, 0x0000);     // nop
 
     // Change the check for when the Djinn menu should go into compact mode
-    rom.writeLinkedJump(0x101AF8, 0x08131A00);
+    rom.writeLinkedJump(0x101AF8, getAssemblyExport('legacy_randomiser_logic', 'function_getHighestDjinniCount'));
     rom.writeHalfword(0x101AFC, 0xE009);    // b #0x08101B12
 
     // Prepare the Djinni mappings
@@ -62,10 +58,6 @@ export function applyGeneralRomPatches(rom : RomData)
 
     // Apply external innate patches
     applyWorldMapRetreat(rom);
-
-    // Insert common use functions
-    rom.writeBlock(0x131900, patchCountDjinnFunction);
-    rom.writeBlock(0x131A00, patchHighestDjinnCountFunction);
 }
 
 
@@ -88,23 +80,16 @@ function insertRandomiserLogic(rom : RomData)
     rom.writeWord(0x3824C, getAssemblyExport('legacy_randomiser_logic', 'function_loadItemIconMapped'));
 
     // Injections requiring additional code
+    rom.writeLongJump(0xB0B4A, getAssemblyExport('legacy_randomiser_logic', 'injection_addDjinni'));
     rom.writeLongJump(0xCD0E0, getAssemblyExport('legacy_randomiser_logic', 'injection_tabletInteraction'));
     rom.writeLongJump(0xCD31A, getAssemblyExport('legacy_randomiser_logic', 'injection_chestInteraction'));
     rom.writeLongJump(0xCE76E, getAssemblyExport('legacy_randomiser_logic', 'injection_useFieldPsynergy_retreat'));
     rom.writeLongJump(0xCF294, getAssemblyExport('legacy_randomiser_logic', 'injection_displayItemObject'));
     rom.writeLongJump(0xD3B88, getAssemblyExport('legacy_randomiser_logic', 'injection_displayScoopItem'));
-
-    //TODO: Partially rewrite the edits starting at 0x090004A0 (0x090006BC specifically) (alternatively, put this into map code)
-    //TODO: Rewrite the edits starting at 0x09006D00
-
-    //TODO: Things to move out of the old 0x09000000 region:
-	// - mimic disguises
-	// - AP functions <-- multiple files!
-	// - character shuffle <-- multiple files!
 }
 
 
-export function applyGeneralMapCodePatches(mapCode : MapCodeManager) 
+export function applyGeneralMapCodePatches(rom : RomData, mapCode : MapCodeManager) 
 {
     const mapCodeMainMenu = mapCode.get(MapCodeEntry.MAIN_MENU)!;
     const mapCodeWorldMap = mapCode.get(MapCodeEntry.WORLD_MAP)!;
@@ -139,5 +124,32 @@ export function applyGeneralMapCodePatches(mapCode : MapCodeManager)
     // Apply external innate patches
     applyEndgamePersistencePatch(mapCode);
 
-    //TODO: Finish
+    // Inject preloader functions for setting flags based on entrance
+    injectPreloaders(rom, mapCode);
+
+    //TODO: Finish (injections at 0x09000000)
+}
+
+
+function injectPreloaders(rom : RomData, mapCode : MapCodeManager) 
+{
+    const mapCodeAirsRockExt = mapCode.get(MapCodeEntry.AIRS_ROCK_EXTERIOR)!;
+    const mapCodeAirsRockInt = mapCode.get(MapCodeEntry.AIRS_ROCK_INTERIOR)!;
+    const mapCodeKibomboMountains = mapCode.get(MapCodeEntry.KIBOMBO_MOUNTAINS)!;
+    const mapCodeMagmaRockInt = mapCode.get(MapCodeEntry.MAGMA_ROCK_INTERIOR)!;
+
+    injectPreloader(rom, mapCodeAirsRockExt, 'preloadAirsRockExterior');
+    injectPreloader(rom, mapCodeAirsRockInt, 'preloadAirsRockInterior');
+    injectPreloader(rom, mapCodeKibomboMountains, 'preloadKibomboMountains');
+    injectPreloader(rom, mapCodeMagmaRockInt, 'preloadMagmaRockInterior');
+}
+
+
+function injectPreloader(rom : RomData, inst : MapCode, funcName : string)
+{
+    const ptrCallback = getAssemblyExport('legacy_randomiser_logic', `ptr_${funcName}_init`);
+    const ptrInject = getAssemblyExport('legacy_randomiser_logic', `function_${funcName}`);
+
+    rom.writeWord(ptrCallback - 0x08000000, inst.data.readWord(0x4));
+    inst.data.writeWord(0x4, ptrInject + 1);
 }

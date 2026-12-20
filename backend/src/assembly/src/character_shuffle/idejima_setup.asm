@@ -1,5 +1,9 @@
 .offset #0x0200AFD4
 
+.export thunk_addPartyMember
+.export thunk_addMappedItem
+
+
 push {r5-r6,lr}
 sub sp, #0x8
 mov r0, #0xD0
@@ -62,5 +66,5 @@ ptr_specialPsynergy:
 ptr_mappedCharacter:
     .pointer #0x08FA0188
 
-.thunk thunk_addPartyMember, #0x090060BD
-.thunk thunk_addMappedItem, #0x09005039
+.thunk thunk_addPartyMember, #0x0
+.thunk thunk_addMappedItem, #0x0

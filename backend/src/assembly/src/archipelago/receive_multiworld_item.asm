@@ -1,6 +1,9 @@
-.offset #0x09006300
+.offset #0x08FAA180
+
 .export func_mainLoopScript_x19
 .export func_mainLoopScript_x1F
+.export thunk_addPseudoItem
+.export thunk_addItemWithText
 
 
 func_mainLoopScript_x19:
@@ -91,15 +94,17 @@ func_checkMultiworldBuffer:
 
     func_checkMultiworldBuffer_handleItem:
         mov r0, r5
-        bl #0x09006000
+        bl thunk_addPseudoItem
         cmp r0, #0x1
         beq func_checkMultiworldBuffer_cleanUp
 
         mov r0, #0x53
         bl thunk_playSound
-        bl #0x09000206
+        mov r0, r5
+        bl thunk_addItemWithText
         cmp r0, #0x0
         bge func_checkMultiworldBuffer_cleanUp
+
         mov r0, r5
         bl thunk_addItemForced
 
@@ -136,6 +141,9 @@ func_clearMultiworldBuffer:
 .thunk thunk_setNpcStateControlled, #0x08023525
 .thunk thunk_setTextVar, #0x0803CCD1
 .thunk thunk_addCoins, #0x080AFEB1
+
+.thunk thunk_addPseudoItem, #0x0
+.thunk thunk_addItemWithText, #0x0
 
 ptr_multiworldBuffer:
     .pointer #0x02000A96

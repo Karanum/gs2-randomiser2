@@ -1,4 +1,5 @@
 .export function_override_addItem
+.export function_addItemWithText
 .export function_addPseudoItem
 
 .export local_addPseudoItem_isArchipelago
@@ -26,6 +27,26 @@ function_override_addItem:
 
         bl function_addPseudoItem
         pop {r5, pc}
+
+
+@ r0 = itemId
+function_addItemWithText:
+    push {r5, lr}
+    mov r5, r0
+
+    mov r1, #0x2
+    bl thunk_setTextVar
+
+    mov r0, #0xE1
+    lsl r0, r0, #0x4
+    add r0, #0x1
+    mov r1, #0x1
+    bl thunk_showStatusText
+
+    mov r0, r5
+    bl function_override_addItem
+
+    pop {r5, pc}
 
 
 @ r0 = itemId, return = was r0 a pseudo-item? (0/1)
@@ -224,7 +245,9 @@ function_addCharacterItem:
 @ =============================
 
 .thunk thunk_readFlag, #0x08016CE5
+.thunk thunk_showStatusText, #0x08038041
 .thunk thunk_showSummonText, #0x08038341
+.thunk thunk_setTextVar, #0x0803CCD1
 .thunk thunk_addItem, #0x080AEDF9
 .thunk thunk_getPartySize, #0x080AFDBD
 .thunk thunk_unlockSummon, #0x080AFF95

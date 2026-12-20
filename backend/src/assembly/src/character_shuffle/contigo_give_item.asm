@@ -1,5 +1,9 @@
 .offset #0x02009D98
 
+.export thunk_addItem
+.export thunk_checkMappedItem
+
+
     push {r5-r7, lr}
     mov r6, r0
     sub r0, #0x8
@@ -67,8 +71,8 @@ end: @ 9E0C
 
 .thunk thunk_setPosition, #0x080C80F9
 .thunk thunk_playSound, #0x081C0CB1
-.thunk thunk_addItem, #0x09000207
-.thunk thunk_checkMappedItem, #0x09006001
+.thunk thunk_addItem, #0x0
+.thunk thunk_checkMappedItem, #0x0
 
 ptr_mappedItem:
     .pointer #0x08FA0180

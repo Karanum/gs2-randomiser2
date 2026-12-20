@@ -7,7 +7,6 @@ import { getAssemblyExport, getAssemblyScript } from "../script_util";
 import { Setting } from "../settings/enums";
 import type { SettingsObject } from "../settings/settings";
 
-const patchDjinniQueue = getAssemblyScript('character_shuffle/djinn_queue');
 const patchIdejimaNewGame = getAssemblyScript('character_shuffle/idejima_setup');
 const patchIdejimaShowShebaItem = getAssemblyScript('character_shuffle/idejima_show_sheba_item');
 const patchIdejimaGiveShebaItem = getAssemblyScript('character_shuffle/idejima_give_sheba_item');
@@ -17,6 +16,18 @@ const patchKibomboGivePiersItem = getAssemblyScript('character_shuffle/kibombo_g
 const patchContigoShowItem = getAssemblyScript('character_shuffle/contigo_show_item');
 const patchContigoGiveItem = getAssemblyScript('character_shuffle/contigo_give_item');
 
+const exportAddPsuedoItem = getAssemblyExport('legacy_randomiser_logic', 'function_addPseudoItem');
+const exportAddItemWithText = getAssemblyExport('legacy_randomiser_logic', 'function_addItemWithText');
+const exportAddCharacterItem = getAssemblyExport('legacy_randomiser_logic', 'function_addCharacterItem');
+const exportAddMappedItem = getAssemblyExport('legacy_randomiser_logic', 'function_addMappedItem');
+const exportAddDjinni = getAssemblyExport('legacy_randomiser_logic', 'injection_addDjinni') - 0x08000000;
+const exportAddDjinniQueue = getAssemblyExport('legacy_randomiser_logic', 'function_djinniOverflowQueue');
+const exportInitParty = getAssemblyExport('legacy_randomiser_logic', 'function_initStartingParty') - 0x08000000;
+
+const exportContigoThunks = getAssemblyExport('character_shuffle/contigo_give_item', 'thunk_addItem') - 0x02008000;
+const exportIdejimaThunks = getAssemblyExport('character_shuffle/idejima_give_sheba_item', 'thunk_addItem') - 0x02008000;
+const exportIdejimaSetupThunks = getAssemblyExport('character_shuffle/idejima_setup', 'thunk_addPartyMember') - 0x02008000;
+const exportKibomboThunks = getAssemblyExport('character_shuffle/kibombo_give_piers_item', 'thunk_addItem') - 0x02008000;
 const exportShowShebaItem = getAssemblyExport('character_shuffle/idejima_show_sheba_item', 'inject_objectId') - 0x02008000;
 const exportGiveShebaItem = getAssemblyExport('character_shuffle/idejima_give_sheba_item', 'inject_objectId') - 0x02008000;
 
@@ -49,11 +60,11 @@ export function applyCharacterShufflePatch(rom : RomData, settings : SettingsObj
     rom.abilityIcons.registerCharacterIcons();
 
     // Replace default Djinn overflow assignment with a queue-based system
-    rom.writeBlock(0x01006D00, patchDjinniQueue);
+    rom.writeLinkedJump(exportAddDjinni, exportAddDjinniQueue);
 
-    // Update party member initialisation to pull from the Djinni queue
-    rom.writeHalfword(0x01000806, 0xE004);
-    rom.writeHalfword(0x01000818, 0xE004);
+    // Don't add Jenna and Sheba when starting a new game
+    rom.writeHalfword(exportInitParty + 0x6, 0xE004);
+    rom.writeHalfword(exportInitParty + 0x18, 0xE004);
 
     // Update Idejima map code with different New Game handling
     idejima.data.writeBlock(0x2FD4, patchIdejimaNewGame);
@@ -80,6 +91,10 @@ export function applyCharacterShufflePatch(rom : RomData, settings : SettingsObj
     idejima.data.writeBlock(0x2B4, patchIdejimaGiveShebaItem);
     idejima.data.writeByte(exportShowShebaItem, eventId);
     idejima.data.writeByte(exportGiveShebaItem, eventId);
+    idejima.data.writeWord(exportIdejimaThunks + 0x4, exportAddItemWithText + 1);
+    idejima.data.writeWord(exportIdejimaThunks + 0xC, exportAddPsuedoItem + 1);
+    idejima.data.writeWord(exportIdejimaSetupThunks + 0x4, exportAddCharacterItem + 1);
+    idejima.data.writeWord(exportIdejimaSetupThunks + 0xC, exportAddMappedItem + 1);
 
     // Update Kibombo map code to replace Piers with an item
     kibombo.data.writeBlock(0x6C48, npcItemDisplayKibombo);
@@ -90,6 +105,8 @@ export function applyCharacterShufflePatch(rom : RomData, settings : SettingsObj
     kibombo.data.writeHalfword(0x2050, 0x4770);         // bx lr
     kibombo.data.writeHalfword(0x3DEE, 0xE15C);         // b #0x0200C0AA
     kibombo.writeLinkedJump(0x55DE, 0x020087C8);
+    kibombo.data.writeWord(exportKibomboThunks + 0x4, exportAddItemWithText + 1);
+    kibombo.data.writeWord(exportKibomboThunks + 0xC, exportAddPsuedoItem + 1);
 
     // Update Contigo map code to replace Isaac's party with items
     contigo.data.writeBlock(0x5228, npcItemDisplayContigo1);
@@ -109,6 +126,8 @@ export function applyCharacterShufflePatch(rom : RomData, settings : SettingsObj
     contigo.data.writeHalfword(0x374C, 0xE01A);         // b #0x0200B784
     contigo.writeLinkedJump(0x39F4, 0x02009D54);
     contigo.data.writeHalfword(0x39F8, 0xE042);         // b #0x0200BA80
+    contigo.data.writeWord(exportContigoThunks + 0x4, exportAddItemWithText + 1);
+    contigo.data.writeWord(exportContigoThunks + 0xC, exportAddPsuedoItem + 1);
 
     rom.text.set(0x2B5E, `The item is held in place${LINE}by a strange force.${BOX}`
                        + `Maybe igniting Jupiter Lighthouse${LINE}will make something happen?${END}`);

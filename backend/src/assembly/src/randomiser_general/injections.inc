@@ -6,6 +6,8 @@
 .export injection_addItem_preCall
 .export injection_addFoundItem_preCall
 .export injection_useFieldPsynergy_retreat
+.export injection_addDjinni
+.export injection_renderMimicDisguise
 
 
 injection_tabletInteraction:
@@ -44,7 +46,7 @@ injection_displayScoopItem_preCall:
 
     mov r1, r0
     mov r0, r5
-    bl thunk_displayScoopItem
+    bl thunk_displayItemSprite
 
     pop {r5-r6, pc}
 
@@ -110,13 +112,38 @@ injection_useFieldPsynergy_retreat:
         ldr r0, ptr_useFieldPsynergy_retreat_returnFail
         bx r0
 
+
+injection_addDjinni:
+    bl function_djinniOverflowCheck
+    ldr r4, ptr_addDjinni_return
+    bx r4
+
+
+injection_renderMimicDisguise:
+    add r0, #0x40
+    cmp r7, #0x83
+    beq local_renderMimicDisguise_isGroundItem
+    cmp r7, #0x81
+    bne local_renderMimicDisguise_return
+
+    lsl r1, r1, #0x1
+    ldr r4, ptr_mimicDisguiseList
+    ldrh r1, [r4, r1]
+
+    local_renderMimicDisguise_isGroundItem:
+        bl thunk_displayItemSprite
+
+    local_renderMimicDisguise_return:
+        ldr r4, ptr_renderMimicDisguise_return
+        bx r4
+
 @ =============================
 
 .thunk thunk_showTreasureAnimation, #0x080CF351
 .thunk thunk_playSound, #0x081C0CB1
 .thunk thunk_addCutsceneItem, #0x080D260D
 .thunk thunk_addFoundItem, #0x080D296D
-.thunk thunk_displayScoopItem, #0x080D3B29
+.thunk thunk_displayItemSprite, #0x080D3B29
 
 ptr_areaNumber:
     .pointer #0x0200042C
@@ -144,3 +171,12 @@ ptr_useFieldPsynergy_retreat_returnSuccess:
 
 ptr_useFieldPsynergy_retreat_returnFail:
     .pointer #0x080CE77B
+
+ptr_addDjinni_return:
+    .pointer #0x080B0B55
+
+ptr_renderMimicDisguise_return:
+    .pointer #0x080CEE01
+
+ptr_mimicDisguiseList:
+    .pointer data_mimicDisguiseList

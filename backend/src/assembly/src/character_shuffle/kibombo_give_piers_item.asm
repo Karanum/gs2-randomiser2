@@ -1,5 +1,9 @@
 .offset #0x02009318
 
+.export thunk_addItem
+.export thunk_checkMappedItem
+
+
     push {r5, lr}
     bl #0x0200DA9C          @ startCutscene
     mov r0, #0x0
@@ -44,8 +48,8 @@ end:
 
 .thunk thunk_setPosition, #0x080C80F9
 .thunk thunk_playSound, #0x081C0CB1
-.thunk thunk_addItem, #0x09000207
-.thunk thunk_checkMappedItem, #0x09006001
+.thunk thunk_addItem, #0x0
+.thunk thunk_checkMappedItem, #0x0
 .thunk thunk_showStatusText, #0x08038041
 
 ptr_mappedItem:
