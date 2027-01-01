@@ -55,6 +55,27 @@ adds r0, #0x38
 movs r1, #0x0
 bl thunkShowStatusBox
 
+@ starts at 0xB00 and uses the full index (up to 72)
+movs r1, #0xB
+movs r0, r5
+lsrs r0, r0, #0x8
+cmp r0, r1
+bne notDjinn
+
+movs r0, #0xFF
+ands r0, r5
+subs r0, #0x30
+movs r1, #0x14
+swi 0x6 @ bios divide instruction, returns r0 = element, r1 = index
+push {r0, r1}
+bl thunkAddDjinn
+pop {r1, r2}
+cmp r0, #0x0
+blt skip
+bl thunkShowDjinnStatusBox
+b skip
+
+notDjinn:
 movs r1, #0xA
 movs r0, r5
 lsrs r0, r0, #0x8
@@ -70,11 +91,10 @@ add r0, r1
 ldr r1, ptrEncounter
 strh r0, [r1, #0x0]
 ldr r1, ptrReceivedItemCount
-ldrb r0, [r1, #0x0]
+ldrh r0, [r1, #0x0]
 adds r0, #0x1
-strb r0, [r1, #0x0]
+strh r0, [r1, #0x0]
 movs r0, #0x0
-strb r0, [r1, #0x1]
 ldr r1, ptrItemBuffer
 strh r0, [r1, #0x0]
 movs r0, 0x2
@@ -122,11 +142,10 @@ bl thunkForceAddItem
 
 skip:
 ldr r1, ptrReceivedItemCount
-ldrb r0, [r1, #0x0]
+ldrh r0, [r1, #0x0]
 adds r0, #0x1
-strb r0, [r1, #0x0]
+strh r0, [r1, #0x0]
 movs r0, #0x0
-strb r0, [r1, #0x1]
 ldr r1, ptrItemBuffer
 strh r0, [r1, #0x0]
 bl thunkEndCutscene
@@ -157,6 +176,11 @@ ldr r4, #0x0
 bx r4
 .word 0x08038041
 
+thunkShowDjinnStatusBox:
+ldr r4, #0x0
+bx r4
+.word 0x08044A59
+
 thunkForceAddItem:
 ldr r4, #0x0
 bx r4
@@ -186,6 +210,11 @@ thunkAddCoins:
 ldr r4, #0x0
 bx r4
 .word 0x080AFEB1
+
+thunkAddDjinn:
+ldr r4, #0x0
+bx r4
+.word 0x080B0AB9
 
 ptrItemBuffer:
 .word 0x02000A96
