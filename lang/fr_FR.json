@@ -57,7 +57,8 @@
             "13": "Utilisez Esquive pour l'(dés)activer. Cela annulera tous les combats quel que soit le niveau du groupe.",
             "14": "Les ennemis obtiennent +50% de PV et +25% d'Attaque et Défense.",
             "15": "Puzzles de Statue de Gabomba, Mont Gaia et Route du Courage sont généres pour le nom \"Felix\".",
-            "16": "Puzzles de Statue de Gabomba, Mont Gaia et Route du Courage sont généres aléatoire."
+            "16": "Puzzles de Statue de Gabomba, Mont Gaia et Route du Courage sont généres aléatoire.",
+            "17": "Réduit la probabilité de rencontrer des non-Djinn ennemis, fonctionne également malgré Esquive!"
         }
     },
 
@@ -376,6 +377,7 @@
         "qol_hard_mode": "Activer le mode difficile",
         "qol_half_encounters": "Réduire moitié le taux de combat",
         "qol_easier_bosses": "Des boss plus faciles",
+        "assured_overworld_djinn": "Rencontrer Djinns sur carte du monde immédiatement",
 
         "scale_exp": "Échelle d'Exp",
         "scale_coins": "Échelle de Pièces",

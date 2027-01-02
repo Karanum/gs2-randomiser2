@@ -90,7 +90,8 @@ function parse(settings) {
         'remove-mimics': (settings[12] >> 5) & 0b1,
         'shortcut-mars-lighthouse': (settings[12] >> 4) & 0b1,
         'shortcut-magma-rock': (settings[12] >> 3) & 0b1,
-        'door-shuffle': settings[12] & 0b111
+        'assured-overworld-djinn': (settings[12] >> 2) & 0b1,
+        'door-shuffle': settings[12] & 0b11
     };
 }
 

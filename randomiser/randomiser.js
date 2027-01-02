@@ -30,6 +30,7 @@ const backEntrancePatch = require('./patches/innate/register_back_entrances.js')
 const addCharacterShufflePatch = require('./patches/options/add_character_items.js');
 const anemosRequirementsPatch = require('./patches/options/anemos_requirements.js');
 const archipelagoPatch = require('./patches/options/archipelago.js');
+const assuredOverworldDjinnPatch = require('./patches/options/assured_overworld_djinn.js');
 const avoidPatch = require('./patches/options/avoid.js');
 const cutsceneSkipPatch = require('./patches/options/cutscene_skip.js');
 const djinnScalingPatch = require('./patches/options/djinn_scaling.js');
@@ -135,6 +136,7 @@ function applyPreRandomisation(target, prng, settings, gameData, iconManager) {
     if (settings['halve-enc']) applyHalvedRatePatch(target);
     if (settings['avoid-patch']) avoidPatch.apply(target);
     if (settings['teleport-everywhere']) teleportEverywherePatch.apply(target);
+    if (settings['assured-overworld-djinn']) assuredOverworldDjinnPatch.apply(target, gameData.mapCode);
 
     if (settings['ship'] >= 1) {
         defaultFlags = defaultFlags.concat([0x985]);

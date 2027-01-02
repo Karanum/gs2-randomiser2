@@ -57,7 +57,8 @@
             "13": "Vermeidung schaltet ein/aus. Es verhindert alle Kämpfe, unabhängig von der Truppenlevel.",
             "14": "Feinde erhalten +50% KP und +25% Attacke und Verteidigung.",
             "15": "Puzzles in Gabomba-Statue, Gaia-Felsen und Straße der Prüfungen werden zum Namen \"Felix\" generiert.",
-            "16": "Puzzles in Gabomba-Statue, Gaia-Felsen und Straße der Prüfungen werden zufällig generiert."
+            "16": "Puzzles in Gabomba-Statue, Gaia-Felsen und Straße der Prüfungen werden zufällig generiert.",
+            "17": "Verringert die Wahrscheinlichkeit andere Begegnungen zu stoßen, funktioniert auch durch Vermeidung!"
         }
     },
 
@@ -376,6 +377,7 @@
         "qol_hard_mode": "Schwer Schwierigkeit im Spiel aktivieren",
         "qol_half_encounters": "Kampfrate halbieren",
         "qol_easier_bosses": "Einfachere Bosse",
+        "assured_overworld_djinn": "Begegne dem Dschinn auf Weltkarte sofort",
 
         "scale_exp": "Erfahrungsfaktor",
         "scale_coins": "Münzenfaktor",

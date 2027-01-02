@@ -57,7 +57,8 @@
             "13": "Utilice Esquivar para activarlo o desactivarlo. Anulará todos los encuentros independientemente del nivel del grupo.",
             "14": "Los enemigos obtienen +50% PV y +25% Ataque y Defensa.",
             "15": "Puzzles en Estatua de Gabomba, Roca del Tierra y Prueba Final se generan por el nombre \"Felix\".",
-            "16": "Puzzles en Estatua de Gabomba, Roca del Tierra y Prueba Final se generan aleatoriamente."
+            "16": "Puzzles en Estatua de Gabomba, Roca del Tierra y Prueba Final se generan aleatoriamente.",
+            "17": "Reduce la probabilidad de tener non-Djinn encuentros, ¡y también functiona a pasar de Esquivar!"
         }
     },
 
@@ -376,6 +377,7 @@
         "qol_hard_mode": "Habilitar la dificultad Difícil en juego",
         "qol_half_encounters": "Reducir a la mitad la tasa de batalla",
         "qol_easier_bosses": "Jefes más fáciles",
+        "assured_overworld_djinn": "Encuéntrate Djinn en mapa del mundo de inmediato",
 
         "scale_exp": "Escala Exp.",
         "scale_coins": "Escala Monedas",

@@ -57,7 +57,8 @@
             "13": "Use Avoid to turn it on/off. It will negate all encounters regardless of party level.",
             "14": "Enemies get +50% HP and +25% Attack and Defense.",
             "15": "Puzzles in Gabomba Statue, Gaia Rock and Trial Road are generated for the name \"Felix\".",
-            "16": "Puzzles in Gabomba Statue, Gaia Rock and Trial Road are generated randomly."
+            "16": "Puzzles in Gabomba Statue, Gaia Rock and Trial Road are generated randomly.",
+            "17": "Reduces the chance of getting non-Djinni encounters, and also works through Avoid!"
         }
     },
 
@@ -376,6 +377,7 @@
         "qol_hard_mode": "Enable Hard mode from the start",
         "qol_half_encounters": "Halve encounter rate",
         "qol_easier_bosses": "Easier bosses",
+        "assured_overworld_djinn": "Encounter overworld Djinn immediately",
 
         "scale_exp": "Scale Exp",
         "scale_coins": "Scale Coins",
